@@ -11,6 +11,10 @@ Emails customers a reminder before their appointments in [redmine_qbo_calendar](
 
 Each reminder is recorded before it's sent, so a customer never gets two for the same appointment time, even with several Redmine processes. A failed send is tried again (3 times in all); it can always be sent from the appointment page.
 
+## Staff guide
+
+A how-to guide for shop staff is in [doc/](doc/). With a redmine_qbo newer than 2026.12.0, redmine_qbo's `{{qbo_doc_index}}` wiki macro lists its pages with redmine_qbo's own, and each opens in the project's wiki.
+
 ## Requirements
 
 * Redmine 7

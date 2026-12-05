@@ -17,6 +17,7 @@ module RedmineQboReminders
     RedmineQboReminders::Hooks::AppointmentHookListener
     RedmineQboReminders::Hooks::CustomerHookListener
     RedmineQboReminders::Hooks::MailHookListener
+    RedmineQboReminders::Hooks::DocsHookListener
   end
 
   # Starts a run in the background, at most every CHECK_EVERY seconds (page loads call this). Without cron,
