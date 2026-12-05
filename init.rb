@@ -20,8 +20,9 @@ Redmine::Plugin.register :redmine_qbo_reminders do
   requires_redmine version_or_higher: '7.0.0'
 
   # Appointments live in redmine_qbo_calendar; customers and their email addresses in redmine_qbo
+  # (redmine_qbo_calendar 2026.12.1 needs redmine_qbo 2026.12.1, which shows the staff guide in doc/)
   begin
-    requires_redmine_plugin :redmine_qbo_calendar, version_or_higher: '2026.11.0'
+    requires_redmine_plugin :redmine_qbo_calendar, version_or_higher: '2026.12.1'
   rescue Redmine::PluginNotFound
     raise 'Please install the redmine_qbo_calendar plugin (https://github.com/rickbarrette/redmine_qbo_calendar)'
   end
