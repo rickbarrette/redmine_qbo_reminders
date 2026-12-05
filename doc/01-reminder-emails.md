@@ -35,4 +35,4 @@ If a customer doesn't want reminders, open their page and click **Turn off** nex
 
 ## Changing the email
 
-The wording is set by an administrator in the plugin's settings, with placeholders for the customer, day, time and shop details (and the vehicle, with vehicles installed).
+The wording is set by an administrator in the plugin's settings, with placeholders for the customer, day, time and shop details.
