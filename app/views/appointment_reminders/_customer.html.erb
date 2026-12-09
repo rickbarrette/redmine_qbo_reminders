@@ -3,7 +3,7 @@
 <% if customer && User.current.allowed_to?(:view_customer_appointments, nil, global: true) %>
   <% off = ReminderOptOut.opted_out?(customer) %>
   <div class="customer-reminders">
-    <i class="fa-regular fa-envelope"></i>
+    <%= sprite_icon('email') %>
     <strong><%= l(:label_appointment_reminders) %>:</strong>
     <%= off ? l(:text_customer_reminders_off) : l(:text_customer_reminders_on) %>
     <% if User.current.allowed_to?(:manage_customer_reminders, nil, global: true) %>

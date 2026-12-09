@@ -5,7 +5,7 @@
 <% rs = RedmineQboReminders::ReminderStatus.for(appointment) %>
 <% can_send = User.current.allowed_to?(:send_appointment_reminders, nil, global: true) %>
 <div class="box appointment-reminder appointment-reminder-<%= rs.state %>">
-  <i class="fa-regular fa-envelope"></i>
+  <%= sprite_icon('email') %>
   <strong><%= l(:label_appointment_reminder) %>:</strong>
   <% text = case rs.state
              when :sent then l(:text_reminder_sent, time: format_time(rs.reminder.sent_at), email: rs.email)
