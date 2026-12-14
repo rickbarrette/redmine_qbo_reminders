@@ -1,6 +1,6 @@
 # Appointment reminder emails
 
-Customers get an email reminder before their appointment, sent from the shop's own mailbox. They can reply to it to confirm or reschedule. The appointment is attached, so it can be added to their calendar.
+Customers get an email reminder before their appointment, sent from the shop's email address. They can reply to it to confirm or reschedule. The appointment is attached, so it can be added to their calendar.
 
 ## Who gets one
 

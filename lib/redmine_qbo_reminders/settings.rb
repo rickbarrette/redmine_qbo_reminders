@@ -16,8 +16,9 @@ module RedmineQboReminders
       'from_name' => '',
       'from_address' => '',
       'reply_to' => '',
-      # 'redmine': Redmine's own email settings (config/configuration.yml); 'smtp': the server below
-      'delivery' => 'smtp',
+      # 'redmine': Redmine's own email settings (config/configuration.yml), the default, so reminders
+      # work wherever Redmine's email does; 'smtp': the server below
+      'delivery' => 'redmine',
       'smtp_address' => 'smtp-relay.gmail.com',
       'smtp_port' => '587',
       'smtp_domain' => '',

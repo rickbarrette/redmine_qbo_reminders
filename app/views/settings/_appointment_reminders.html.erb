@@ -27,8 +27,9 @@
   </p>
   <p>
     <label><%= l(:label_reminders_delivery) %></label>
-    <label class="inline"><%= radio_button_tag field.call('delivery'), 'smtp', s['delivery'] == 'smtp', id: 'reminders_delivery_smtp' %> <%= l(:label_reminders_delivery_smtp) %></label><br />
-    <label class="inline"><%= radio_button_tag field.call('delivery'), 'redmine', s['delivery'] == 'redmine', id: 'reminders_delivery_redmine' %> <%= l(:label_reminders_delivery_redmine) %></label>
+    <label class="inline"><%= radio_button_tag field.call('delivery'), 'redmine', s['delivery'] != 'smtp', id: 'reminders_delivery_redmine' %> <%= l(:label_reminders_delivery_redmine) %></label><br />
+    <label class="inline"><%= radio_button_tag field.call('delivery'), 'smtp', s['delivery'] == 'smtp', id: 'reminders_delivery_smtp' %> <%= l(:label_reminders_delivery_smtp) %></label>
+    <em class="info"><%= l(:text_reminders_delivery_redmine, from: Setting.mail_from) %></em>
   </p>
   <div id="reminders-smtp">
     <p>

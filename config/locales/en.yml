@@ -47,6 +47,7 @@ en:
   label_reminders_delivery: "Send through"
   label_reminders_delivery_smtp: "This SMTP server (e.g. Google Workspace)"
   label_reminders_delivery_redmine: "Redmine's email settings (config/configuration.yml)"
+  text_reminders_delivery_redmine: "Redmine's email settings send as %{from} unless you set an address above. Choose your own SMTP server to send from a mailbox of your own."
   label_reminders_smtp_address: "SMTP server"
   label_reminders_smtp_port: "Port"
   text_reminders_smtp_address: "Google Workspace: smtp-relay.gmail.com (SMTP relay service), or smtp.gmail.com with an app password; port 587. The connection is encrypted (STARTTLS)."

@@ -20,7 +20,7 @@ class SettingsAndMessageTest < ActiveSupport::TestCase
     assert s.attach_calendar?
     assert_equal 'Eastern Time (US & Canada)', s.zone.name
     assert_equal ['Scheduled'], s.statuses
-    assert_equal :smtp, s.delivery_options[:delivery_method]
+    assert_equal({}, s.delivery_options, "unconfigured, it sends through Redmine's email settings")
   end
 
   def test_statuses

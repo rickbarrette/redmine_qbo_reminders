@@ -44,9 +44,15 @@ Restart Redmine, then set it up under **Administration » Plugins » Redmine QBO
 * **Send appointment reminders**: the **Send now** / **Send again** button on an appointment.
 * **Turn appointment reminders off/on for customers**: the **Turn off** / **Turn on** button on a customer.
 
-## Sending through Google Workspace
+## Sending
 
-Reminders go out through Google's mail servers as your mailbox, which keeps them out of spam folders far better than mail sent straight from the Redmine server. Two ways, both included with Google Workspace:
+By default reminders go out through **Redmine's email settings** (`config/configuration.yml`), from Redmine's emission address unless you set one, so they work wherever Redmine's own email works. Redmine turns email delivery off when that file has no `email_delivery` section; then the reminder fails with a message saying delivery is off.
+
+To send as your own mailbox instead, choose **This SMTP server** and fill in its details, for example Google Workspace below.
+
+### Sending through Google Workspace
+
+Reminders sent this way go out through Google's mail servers as your mailbox, which keeps them out of spam folders far better than mail sent straight from the Redmine server. Two ways, both included with Google Workspace:
 
 **SMTP relay service (recommended).** In the Google Admin console: Apps » Google Workspace » Gmail » Routing » **SMTP relay service** » Configure:
 
@@ -60,7 +66,7 @@ Then in the plugin's settings: SMTP server `smtp-relay.gmail.com`, port `587`, d
 
 App passwords: the mailbox needs 2-Step Verification; then Google Account » Security » **App passwords**. Google no longer accepts the account's regular password over SMTP.
 
-Or choose **Redmine's email settings** to send through whatever `config/configuration.yml` uses. Redmine turns email delivery off when that file has no `email_delivery` section; reminders sent through the plugin's own SMTP server go out regardless, while with Redmine's settings the reminder fails with a message saying delivery is off.
+Reminders sent through the plugin's own SMTP server go out even when Redmine's email delivery is off.
 
 The password is kept in Redmine's plugin settings (in the database), like other plugin settings, and is visible to administrators on the settings page.
 
