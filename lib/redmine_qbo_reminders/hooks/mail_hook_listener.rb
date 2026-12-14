@@ -10,12 +10,11 @@
 
 module RedmineQboReminders
   module Hooks
-    # redmine_qbo's customer emails (refund summaries) use the reminders' shop name and email settings
+    # redmine_qbo's documents (the refund PDF) use the reminders' shop name. Its customer emails go out
+    # from QuickBooks, so they don't use these email settings.
     class MailHookListener < Redmine::Hook::Listener
       def qbo_mail_settings(_context = {})
-        settings = Settings.current
-        { shop_name: settings['shop_name'].to_s.strip.presence, from: settings.from.presence,
-          reply_to: settings.reply_to, delivery: settings.delivery_options.presence }
+        { shop_name: Settings.current['shop_name'].to_s.strip.presence }
       end
     end
   end

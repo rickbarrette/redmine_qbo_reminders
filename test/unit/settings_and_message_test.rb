@@ -126,15 +126,12 @@ class SettingsAndMessageTest < ActiveSupport::TestCase
     end
   end
 
-  # ---- redmine_qbo's customer emails ----
+  # ---- redmine_qbo's documents ----
 
-  def test_redmine_qbo_mail_settings
+  def test_redmine_qbo_gets_the_shop_name_only
     hook = RedmineQboReminders::Hooks::MailHookListener.instance
-    set_reminder_settings('reply_to' => 'office@example.com')
-    assert_equal({ shop_name: 'Example Garage', from: 'Example Garage <shop@example.com>', reply_to: 'office@example.com',
-                   delivery: nil }, hook.qbo_mail_settings)
-    set_reminder_settings('delivery' => 'smtp')
-    assert_equal :smtp, hook.qbo_mail_settings[:delivery][:delivery_method]
+    set_reminder_settings('reply_to' => 'office@example.com', 'delivery' => 'smtp')
+    assert_equal({ shop_name: 'Example Garage' }, hook.qbo_mail_settings)
     assert_equal 'Example Garage', RedmineQboBilling.mail_settings[:shop_name]
   end
 end
